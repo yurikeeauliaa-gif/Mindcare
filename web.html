@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindCare | Edukasi Kesehatan Mental</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =============================== -->
+<!--            NAVBAR               -->
+<!-- =============================== -->
+<header class="navbar">
+  <div class="logo">
+    <h1>🧠 MindCare</h1>
+  </div>
+
+  <nav class="nav-links">
+    <a href="#home">Beranda</a> 
+    <a href="#artikel">Artikel</a>
+    <a href="#test">Test</a>
+    <a href="#curhat">Curhat</a>
+    <a href="#mood">Mood Tracker</a>
+  </nav>
+
+  <div class="menu-toggle" id="menuToggle">☰</div>
+</header>
+
+<!-- =============================== -->
+<!--              HERO               -->
+<!-- =============================== -->
+<section class="hero" id="home">
+  <section id="tentang" class="tentang">
+    <div class="tentang-box">
+      <button class="btn-tutup-tentang" onclick="closeTentang()">Tutup ✖</button>
+
+      <h2>Apa Itu MindCare?</h2>
+      <p>
+        MindCare adalah platform edukasi kesehatan mental yang dibuat untuk membantu
+        pengguna belajar mengenal diri sendiri, menangani stres dengan bijak, pentingnya istirahat untuk pikiran.
+        Di dalamnya tersedia artikel, tes sederhana, dan fitur curhat untuk mengekspresikan perasaanmu.
+      </p>
+
+      <h3>Fungsi Utama MindCare</h3>
+      <ul>
+        <li>💡 Memberikan edukasi tentang kesehatan mental.</li>
+        <li>🧠 Membantu pengguna mengenali diri dan pola pikir.</li>
+        <li>📘 Menyediakan artikel dengan bahasa yang mudah dipahami.</li>
+        <li>📊 Tes singkat untuk mengetahui kondisi mental secara umum.</li>
+        <li>📝 Fitur curhat untuk menuliskan perasaan pribadi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="hero-content justify-content-center mt-3">
+    <h1>Selamat Datang di <span>MindCare</span></h1>
+    <p>Platform edukasi kesehatan mental...</p>
+    <a href="#tentang" class="btn-utama">Pelajari Lebih Lanjut</a>
+  </div>
+</section>
+
+<!-- =============================== -->
+<!--             ARTIKEL             -->
+<!-- =============================== -->
+<section class="artikel" id="artikel">
+  <br>
+  <h2>Artikel Terbaru MindCare</h2>
+  <p class="subjudul">
+    Dapatkan wawasan dan inspirasi tentang kesehatan mental untuk kehidupan yang lebih seimbang.
+  </p>
+
+  <div class="artikel-wrapper">
+    <div class="artikel-container">
+
+      <!-- ARTIKEL 1 -->
+      <div class="artikel-card">
+        <img src="img/stress.jpg">
+        <div class="artikel-content">
+          <h3>Menangani Stres dengan Bijak</h3>
+          <p>
+            Stres muncul ketika tuntutan terasa melebihi kemampuan kita. 
+            Jika tidak dikelola, stres dapat memengaruhi kesehatan mental dan fisik. 
+            Mengenali tanda stres seperti sulit tidur atau mudah marah membantu kita mengatasinya.
+          </p>
+        </div>
+      </div>
+      
+      <!-- ARTIKEL 2 -->
+      <div class="artikel-card">
+        <img src="img/mengenali diri (1).png">
+        <div class="artikel-content">
+          <h3>Belajar Mengenal Diri Sendiri</h3>
+          <p>
+            Mengenal diri bukan hanya tentang apa yang kita sukai atau tidak. 
+            Ini juga mencakup cara kita berpikir, merasakan, dan merespons situasi. 
+            Dengan memahami kekuatan dan kebutuhan emosional, kita lebih mengenal siapa diri kita.
+          </p>
+        </div>
+      </div>
+
+      <!-- ARTIKEL 3 -->
+      <div class="artikel-card">
+        <img src="img/Istirahat.png">
+        <div class="artikel-content">
+          <h3>Pentingnya Istirahat untuk Pikiran</h3>
+          <p>
+            Otak bekerja terus-menerus sehingga membutuhkan waktu istirahat. 
+            Kurang istirahat membuat kita mudah lelah dan sulit berpikir jernih. 
+            Istirahat cukup membantu menjaga fokus dan emosi tetap stabil.
+          </p>
+        </div>
+      </div>
+
+      <!-- ARTIKEL 4 -->
+      <div class="artikel-card">
+        <img src="img/emosi.png">
+        <div class="artikel-content">
+          <h3>Mengelola Emosi dengan Lebih Sehat</h3>
+          <p>
+            Mengelola emosi berarti memahami perasaan sebelum bereaksi. 
+            Menyadari pemicu emosi membantu kita merespons dengan lebih tenang. 
+            Teknik sederhana seperti napas panjang atau istirahat sejenak membuat emosi lebih terkendali.
+          </p>
+        </div>
+      </div>
+
+      <!-- ARTIKEL 5 -->
+      <div class="artikel-card">
+        <img src="img/positif.png">
+        <div class="artikel-content">
+          <h3>Membangun Kebiasaan Positif untuk Kesehatan Mental</h3>
+          <p>
+            Kebiasaan positif dapat meningkatkan stabilitas emosi dan kualitas hidup. 
+            Hal kecil seperti tidur cukup, berolahraga, dan mengurangi media sosial memberi dampak besar. 
+            Konsistensi membuat pola hidup sehat menjadi lebih alami.
+          </p>
+        </div>
+      </div>
+
+      <!-- ARTIKEL 6 -->
+      <div class="artikel-card">
+        <img src="img/berdamai.jpg">
+        <div class="artikel-content">
+          <h3>Belajar Menerima Kekurangan Diri</h3>
+          <p>
+            Menerima kekurangan berarti menyadari bahwa kita tidak harus sempurna. 
+            Hal ini mengurangi tekanan untuk selalu tampil ideal. 
+            Penerimaan diri membantu membangun ketenangan batin dan kepercayaan diri.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =============================== -->
+<!--            TES MENTAL           -->
+<!-- =============================== -->
+<section class="test" id="test">
+  <br>
+  <h2>Uji Kesehatan Mentalmu</h2>
+  <p class="subjudul">Jawab beberapa pertanyaan...</p>
+
+  <div class="test-container">
+    <form class="test-form">
+      <div class="question">
+        <label>1. Seberapa sering kamu merasa cemas?</label>
+        <select>
+          <option>Pilih jawaban...</option>
+          <option>Jarang</option>
+          <option>Kadang-kadang</option>
+          <option>Sering</option>
+          <option>Sangat sering</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>2. Apakah kamu sulit fokus?</label>
+        <select>
+          <option>Pilih jawaban...</option>
+          <option>Tidak pernah</option>
+          <option>Kadang-kadang</option>
+          <option>Sering</option>
+          <option>Sangat sering</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>3. Apakah kamu sering merasa lelah secara emosional?</label>
+        <select>
+          <option>Pilih jawaban...</option>
+          <option>Jarang</option>
+          <option>Kadang-kadang</option>
+          <option>Sering</option>
+          <option>Sangat sering</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>4. Apakah kamu kesulitan tidur atau sering begadang?</label>
+        <select>
+          <option>Pilih jawaban...</option>
+          <option>Tidak pernah</option>
+          <option>Kadang-kadang</option>
+          <option>Sering</option>
+          <option>Sangat sering</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>5. Apakah mood kamu sering tiba-tiba berubah?</label>
+        <select>
+          <option>Pilih jawaban...</option>
+          <option>Jarang</option>
+          <option>Kadang-kadang</option>
+          <option>Sering</option>
+          <option>Sangat sering</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-test">Lihat Hasil</button>
+    </form>
+  </div>
+</section>
+
+<!-- =============================== -->
+<!--              CURHAT             -->
+<!-- =============================== -->
+<section class="curhat" id="curhat">
+  <br>
+  <h2>Curhat Pribadi MindCare 💬</h2>
+  <p class="subjudul">Tuliskan perasaanmu di sini...</p>
+  <br>
+
+  <form class="curhat-form" id="curhatForm">
+    <textarea id="curhatText" rows="5" placeholder="Tulis curhatanmu..." required></textarea>
+    <div style="display: flex; justify-content: center;">
+      <button type="submit" class="btn-curhat">Simpan Curhatan</button>
+    </div>
+  </form>
+
+  <div class="curhat-history">
+    <br><br>
+    <h3>Histori Curhatanmu 📜</h3>
+    <div id="curhatList"></div>
+    <button id="clearHistory" class="btn-hapus">Hapus Semua Curhatan</button>
+  </div>
+</section>
+
+<section id="mood">
+  <br>
+  <br>
+  <br>
+  <br>
+  <div id="mood" class="card" style="margin-top:16px">
+      <h3>Mood Tracker (harian)</h3>
+      <p class="small">Pilih suasana hati hari ini.</p>
+      <div class="mood-grid">
+        <div class="mood" data-val="happy">😊 Senang</div>
+        <div class="mood" data-val="okay">🙂 Biasa</div>
+        <div class="mood" data-val="sad">😔 Sedih</div>
+        <div class="mood" data-val="stressed">😣 Stres</div>
+      </div>
+      <div id="mood-msg" style="margin-top:10px" class="small"></div>
+  </div>
+</section>
+<br>
+<footer> © MindCare • ELSE NOVAMARDIANA & YURIKE AULIA SARI — SMKN 1 DLANGGU </footer>
+
+<!-- Link ke JavaScript eksternal -->
+<script src="script.js"></script>
+
+</body>
+</html>

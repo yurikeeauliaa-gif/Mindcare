@@ -1,0 +1,507 @@
+/* --- 1. FONT IMPORT & GLOBAL STYLES --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    transition: all 0.2s ease-in-out;
+}
+
+:root {
+    /* Definisi variabel warna */
+    --primary-color: #6a0dad; /* Ungu utama (MindCare) */
+    --secondary-color: #7b24c8; /* Ungu hover */
+    --background-light: #f8faff; /* Latar belakang lembut */
+    --header-bg: #e0f2f1; /* Hijau muda/mint untuk header */
+    --text-color: #333;
+    --text-muted: #7f8c8d;
+    --card-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #e6fff2;
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.test {
+    background-color: #ffffff;
+
+}
+
+
+h1, h2 {
+    font-weight: 700;
+    color: #2c3e50;
+}
+
+/* --- 2. NAVBAR (HEADER) STYLES --- */
+.navbar {
+    background-color: #a8f0c6;
+    color: var(--text-color);
+    padding: 15px 5%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky; /* Agar tetap di atas saat di-scroll */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+
+.logo h1 {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 600;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    padding: 5px 0;
+}
+
+.nav-links a:hover {
+    color: var(--secondary-color);
+    border-bottom:  solid var(--secondary-color);
+}
+
+.menu-toggle {
+    display: none; /* Sembunyikan di desktop */
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+/* --- 3. HERO SECTION (Selamat Datang) --- */
+.hero {
+    min-height: 100vh; /* Memastikan Hero mengisi ruang besar */
+    display: flex;
+    scroll-padding-top: 80px; 
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, var(--background-light) 50%, #f0f4ff 100%); /* Gradasi lembut */
+}
+
+
+.hero-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 0.1em;
+}
+
+.hero-content h1 span {
+    color: var(--primary-color);
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    color: var(--text-muted);
+    margin-top: 10px;
+    margin-bottom: 30px;
+    max-width: 600px;
+    text-align: right;
+}
+
+/* Tombol Utama (Pelajari Lebih Lanjut) */
+.btn-utama {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(106, 13, 173, 0.4);
+    transition: transform 0.3s, background-color 0.3s;
+    display: inline-block;
+}
+
+.btn-utama:hover {
+    background-color: var(--secondary-color);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 6px 20px rgba(106, 13, 173, 0.5);
+}
+
+/* style.css */
+
+/* 4. TENTANG SECTION (Modal/Popup) */
+.tentang {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); 
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    
+    /* Tambahkan default hide di sini */
+    display: none; 
+}
+
+/* Class untuk MENAMPILKAN modal (dipanggil oleh JavaScript) */
+.tentang.show-modal {
+    display: flex; /* Ketika class ini ditambahkan, modal akan muncul */
+}
+
+/* ... properti tentang-box dan lainnya tetap sama ... */
+
+
+.tentang-box {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 700px;
+    width: 90%;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: fadeIn 0.5s;
+}
+
+.btn-tutup-tentang {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.2s;
+}
+
+.btn-tutup-tentang:hover {
+    color: var(--primary-color);
+}
+
+.tentang-box ul {
+    list-style: none;
+    padding-left: 0;
+    text-align: justify;
+}
+
+.tentang-box li {
+    margin-bottom: 10px;
+    padding-left: 1.5em;
+    text-indent: -1.5em;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 5. SECTION UMUM (Artikel, Tes, Curhat) --- */
+section {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+}
+
+.subjudul {
+    font-size: 1.1em;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+}
+
+/* --- 6. ARTIKEL SECTION --- */
+.artikel-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.artikel-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Layout 2/3 kolom */
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.artikel-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.artikel-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(106, 13, 173, 0.2);
+}
+
+.artikel-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+}
+
+.artikel-content {
+    padding: 20px;
+}
+
+.artikel-content h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 1.3em;
+}
+
+.artikel-content p {
+    color: var(--text-muted);
+    font-size: 0.95em;
+}
+
+/* --- 7. TEST & CURHAT SECTION --- */
+.test-container, .curhat-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    text-align: left;
+}
+
+.question {
+    margin-bottom: 20px;
+}
+
+.question label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.question select, .curhat-form textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.question select:focus, .curhat-form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(106, 13, 173, 0.3);
+    outline: none;
+}
+
+.btn-test, .btn-curhat {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.btn-test:hover, .btn-curhat:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-1px);
+}
+
+.btn-test:focus, .btn-curhat:focus {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+
+/* Curhat History */
+.curhat-history {
+    max-width: 600px;
+    margin: 20px auto 0;
+    text-align: left;
+}
+
+.curhat-item {
+    background-color: #f0f4ff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 5px solid var(--primary-color);
+}
+
+.curhat-item p {
+    margin: 5px 0 0;
+    font-size: 0.95em;
+}
+
+.curhat-item small {
+    color: var(--text-muted);
+    font-size: 0.8em;
+}
+
+.btn-hapus {
+    background-color: #e74c3c;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 0.9em;
+    transition: background-color 0.3s;
+}
+
+.btn-hapus:hover {
+    background-color: #c0392b;
+}
+
+/* --- 8. MOOD TRACKER --- */
+#mood .card {
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 40px;
+  background-color: #e6fff2 !important ; /* hijau muda */
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+/* --- 8. MOOD TRACKER --- */
+/* ... (properti card) ... */
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+}
+
+
+.mood {
+    cursor: pointer;
+    /* PENYESUAIAN PENTING: */
+    padding: 15px 10px; /* Tambahkan padding yang cukup untuk memberikan ruang di dalam tombol */
+    border: 2px solid #1a4d4a;
+    border-radius: 8px;
+    transition: background-color 0.2s, border-color 0.2s;
+    font-size: 1.1em;
+    flex: 1; /* PENTING: Memastikan semua tombol mengambil bagian yang sama dari ruang yang tersedia */
+
+    /* PENTING: Tambahkan Flexbox di sini */
+    display: flex;
+    flex-direction: column; /* Menyusun emoji dan teks ke bawah */
+    align-items: center; /* Memastikan konten (emoji dan teks) berada di tengah horizontal */
+    text-align: center;
+    line-height: 1.2; /* Mengurangi jarak antar baris */
+    background-color: #ffffff;
+}
+
+#mood {
+    background-color: #ffffff !important;
+    
+}
+
+.mood:hover {
+    background-color: #f0f4ff;
+    border-color: var(--primary-color);
+}
+
+/* --- 9. FOOTER --- */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #e6fff2;
+    color: #1a4d4a;
+    font-size: 0.9em;
+    border-top: 1px solid #d4e7e6;
+    margin-top: 40px;
+    padding-bottom: 25px;
+}
+
+/* Atau jika Anda hanya ingin menambahkan ruang di atasnya */
+.footer-text {
+    padding-top: 30px;
+    padding-bottom: 20px; /* Ubah nilai 30px sesuai kebutuhan Anda */
+}
+
+/* --- 10. RESPONSIVE / MOBILE STYLES --- */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 4%;
+    }
+
+    .nav-links {
+        display: none; /* Sembunyikan menu di mobile secara default */
+        flex-direction: column;
+        position: absolute;
+        top: 60px; /* Di bawah navbar */
+        left: 0;
+        width: 100%;
+        background-color: var(--header-bg);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        padding: 10px 0;
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        display: flex; /* Tampilkan jika class 'active' ada (setelah diklik) */
+    }
+
+    .nav-links a {
+        margin: 10px 0;
+        padding: 10px 20px;
+        border-bottom: none;
+        width: 100%;
+        text-align: left;
+    }
+
+    .menu-toggle {
+        display: block; /* Tampilkan tombol toggle di mobile */
+    }
+
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+
+    .artikel-container {
+        grid-template-columns: 1fr; /* 1 kolom di mobile */
+    }
+
+    .mood-grid {
+        flex-wrap: wrap;
+    }
+
+    .mood {
+        flex-basis: 45%; /* 2 kolom mood di mobile */
+        margin: 5px;
+    }
+
+    .tentang-box {
+        width: 95%;
+        padding: 20px;
+    }
+}
+
+
